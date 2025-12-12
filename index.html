@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#4CAF50">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>แบบทดสอบตาบอดสี</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Sarabun', 'Segoe UI', Tahoma, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background-color: #f5f5f5;
+        }
+        body {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 10px;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            border-bottom: 3px solid #4CAF50;
+            padding-bottom: 15px;
+            font-size: 1.5rem;
+            margin-top: 10px;
+        }
+        .intro-text {
+            background-color: #e8f5e9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            line-height: 1.8;
+            text-align: justify;
+            font-size: 0.95rem;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+            font-size: 1rem;
+        }
+        select, input[type="text"] {
+            width: 100%;
+            padding: 14px 12px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+        select {
+            background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23333' d='M6 8L1 3h10z'/%3E%3C/svg%3E") no-repeat right 12px center;
+            padding-right: 35px;
+        }
+        select:focus, input:focus {
+            border-color: #4CAF50;
+            outline: none;
+        }
+        .btn {
+            background-color: #4CAF50;
+            color: white;
+            padding: 16px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: block;
+            margin: 15px auto;
+            transition: background-color 0.3s, transform 0.1s;
+            width: 100%;
+            max-width: 300px;
+            touch-action: manipulation;
+        }
+        .btn:hover {
+            background-color: #45a049;
+        }
+        .btn:active {
+            transform: scale(0.98);
+        }
+        .btn:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+        .hidden {
+            display: none;
+        }
+        .question-container {
+            text-align: center;
+        }
+        .question-image {
+            width: 100%;
+            max-width: 280px;
+            height: auto;
+            margin: 15px auto;
+            display: block;
+            background-color: white;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-width: 100%;
+            margin: 15px auto;
+            padding: 0 5px;
+        }
+        .option-btn {
+            padding: 16px 20px;
+            font-size: 1.1rem;
+            border: 2px solid #ddd;
+            background: white;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            touch-action: manipulation;
+        }
+        .option-btn:hover {
+            border-color: #4CAF50;
+            background-color: #e8f5e9;
+        }
+        .option-btn:active {
+            transform: scale(0.98);
+        }
+        .option-btn.selected {
+            border-color: #4CAF50;
+            background-color: #4CAF50;
+            color: white;
+        }
+        .progress-text {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 15px;
+        }
+        .result-container {
+            text-align: center;
+        }
+        .score {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #4CAF50;
+            margin: 15px 0;
+        }
+        .score.warning {
+            color: #f44336;
+        }
+        .warning-message {
+            color: #f44336;
+            font-size: 1rem;
+            font-weight: bold;
+            padding: 15px;
+            background-color: #ffebee;
+            border-radius: 8px;
+            animation: blink 1s infinite;
+        }
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0.3; }
+        }
+        .success-message {
+            color: #4CAF50;
+            font-size: 1rem;
+            font-weight: bold;
+            padding: 15px;
+            background-color: #e8f5e9;
+            border-radius: 8px;
+        }
+        .error {
+            color: #f44336;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        .result-info {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f5f5f5;
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+        .button-group {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: center;
+        }
+        .thank-you-box {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e3f2fd;
+            border-radius: 8px;
+            border-left: 4px solid #2196F3;
+        }
+        .thank-you-box p {
+            font-size: 1rem;
+            color: #1565c0;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        /* Responsive breakpoints */
+        @media (min-width: 480px) {
+            body {
+                padding: 15px;
+            }
+            .container {
+                padding: 25px;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+            .question-image {
+                max-width: 300px;
+            }
+            .score {
+                font-size: 3rem;
+            }
+            .button-group {
+                flex-direction: row;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            .button-group .btn {
+                width: auto;
+                min-width: 200px;
+            }
+        }
+
+        @media (min-width: 768px) {
+            body {
+                padding: 20px;
+            }
+            .container {
+                padding: 30px;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            .intro-text {
+                padding: 20px;
+                font-size: 1rem;
+            }
+            .warning-message,
+            .success-message {
+                font-size: 1.2rem;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Page 1: Introduction and Demographics -->
+        <div id="page1">
+            <h1>แบบทดสอบตาบอดสี</h1>
+
+            <div class="intro-text">
+                ผม ดช.นนท์ปวิช สนิทนอก และเพื่อน ๆ ในกลุ่ม นักเรียนโรงเรียนบดินทร์เดชา (สิงห์ สิงหเสนี)
+                ได้ทำการศึกษาและออกแบบโปรแกรมเพื่อช่วยคนตาบอดสี (Project-based learning: PBL)
+                และต้องการเก็บข้อมูลเพื่อทำการวิจัย และทดสอบสำหรับสรุปผลการทดลอง
+                รบกวนช่วยทำแบบทดสอบ และกรอกข้อมูล โดยข้อมูลที่จัดเก็บ ไม่มีข้อมูลส่วนบุคคล
+                จะมีแค่ เพศ, อายุ และคะแนนทดสอบเท่านั้นครับ
+
+                ขอบคุณมากครับ
+            </div>
+
+            <div class="form-group">
+                <label for="gender">เพศ:</label>
+                <select id="gender" required>
+                    <option value="">-- เลือกเพศ --</option>
+                    <option value="ชาย">ชาย</option>
+                    <option value="หญิง">หญิง</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="age">อายุ (ปี):</label>
+                <input type="text" id="age" maxlength="2" placeholder="กรอกอายุ (0-99)"
+                       pattern="[0-9]{1,2}" inputmode="numeric">
+                <div id="ageError" class="error hidden">กรุณากรอกอายุเป็นตัวเลข 0-99 เท่านั้น</div>
+            </div>
+
+            <button class="btn" onclick="startTest()">ถัดไป</button>
+        </div>
+
+        <!-- Page 2: Test Questions -->
+        <div id="page2" class="hidden">
+            <h1>แบบทดสอบตาบอดสี</h1>
+
+            <div class="progress-text">
+                ข้อที่ <span id="currentQuestion">1</span> / 20
+            </div>
+
+            <div class="question-container">
+                <img id="questionImage" class="question-image" src="" alt="Ishihara Test">
+
+                <div class="options" id="optionsContainer">
+                    <!-- Options will be inserted here -->
+                </div>
+            </div>
+
+            <button class="btn" id="nextBtn" onclick="nextQuestion()" disabled>ถัดไป</button>
+        </div>
+
+        <!-- Page 3: Results -->
+        <div id="page3" class="hidden">
+            <h1>ผลการทดสอบ</h1>
+
+            <div class="result-container">
+                <p style="font-size: 1.2rem; margin-bottom: 5px;">คะแนนของคุณ</p>
+                <div class="score" id="finalScore">0/20</div>
+
+                <div id="resultMessage"></div>
+
+                <div class="result-info">
+                    <p><strong>ข้อมูลที่บันทึก:</strong></p>
+                    <p>เพศ: <span id="savedGender"></span></p>
+                    <p>อายุ: <span id="savedAge"></span> ปี</p>
+                    <p>คะแนน: <span id="savedScore"></span>/20</p>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn" onclick="restartTest()">ทำแบบทดสอบอีกครั้ง</button>
+                    <button class="btn" id="saveBtn" onclick="manualSaveResults()" style="background-color: #2196F3;">บันทึกผลการทดสอบ</button>
+                </div>
+
+                <div id="saveStatus" style="margin-top: 15px; display: none; text-align: center;"></div>
+
+                <div class="thank-you-box">
+                    <p>
+                        🙏 ขอบคุณมากครับที่ช่วยทำแบบทดสอบและให้ข้อมูล<br>
+                        ข้อมูลของท่านจะเป็นประโยชน์ต่อการวิจัยเพื่อช่วยเหลือผู้ที่มีปัญหาตาบอดสีครับ
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========================================
+        // Google Sheet Configuration
+        // ========================================
+        // วิธีตั้งค่า:
+        // 1. สร้าง Google Sheet ใหม่
+        // 2. ไปที่ Extensions > Apps Script
+        // 3. วางโค้ดนี้:
+        //    function doPost(e) {
+        //      var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+        //      var data = JSON.parse(e.postData.contents);
+        //      sheet.appendRow([new Date(), data.gender, data.age, data.score]);
+        //      return ContentService.createTextOutput(JSON.stringify({status: 'success'}))
+        //        .setMimeType(ContentService.MimeType.JSON);
+        //    }
+        // 4. Deploy > New deployment > Web app > Anyone can access
+        // 5. Copy URL มาวางด้านล่าง
+        // ========================================
+        const GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbxgh-IaK2VGYhA16d5qR0-BxbSdbmwbYobj0iWRCWJWs49zY6OH-Xk7X9SEb0Vkw2mC/exec';
+        // ========================================
+
+        // Test questions data: [filename, option1, option2, option3, correctAnswer]
+        const questions = [
+            ["1", "6", "96", "9", "96"],
+            ["2", "35", "5", "3", "35"],
+            ["3", "2", "42", "2", "42"],
+            ["4", "6", "2", "26", "26"],
+            ["5", "มองไม่เห็นอะไร", "78", "73", "73"],
+            ["6", "14", "16", "มองไม่เห็นอะไร", "16"],
+            ["7", "12", "มองไม่เห็นอะไร", "7", "7"],
+            ["8", "7", "5", "มองไม่เห็นอะไร", "5"],
+            ["9", "45", "65", "มองไม่เห็นอะไร", "45"],
+            ["10", "97", "56", "มองไม่เห็นอะไร", "97"],
+            ["11", "มองไม่เห็นอะไร", "9", "6", "6"],
+            ["12", "มองไม่เห็นอะไร", "2", "5", "2"],
+            ["13", "21", "74", "45", "74"],
+            ["14", "17", "15", "12", "15"],
+            ["15", "5", "3", "8", "3"],
+            ["16", "3", "2", "5", "5"],
+            ["17", "57", "35", "25", "57"],
+            ["18", "60", "70", "29", "29"],
+            ["19", "8", "5", "6", "6"],
+            ["20", "12", "18", "15", "12"]
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let selectedAnswer = null;
+        let userGender = "";
+        let userAge = "";
+
+        // Age input validation - only allow numbers
+        document.getElementById('age').addEventListener('input', function(e) {
+            this.value = this.value.replace(/[^0-9]/g, '');
+            if (this.value.length > 2) {
+                this.value = this.value.slice(0, 2);
+            }
+        });
+
+        function startTest() {
+            const gender = document.getElementById('gender').value;
+            const age = document.getElementById('age').value;
+            const ageError = document.getElementById('ageError');
+
+            // Validate inputs
+            if (!gender) {
+                alert('กรุณาเลือกเพศ');
+                return;
+            }
+
+            if (!age || !/^[0-9]{1,2}$/.test(age)) {
+                ageError.classList.remove('hidden');
+                return;
+            }
+
+            ageError.classList.add('hidden');
+            userGender = gender;
+            userAge = age;
+
+            // Show test page
+            document.getElementById('page1').classList.add('hidden');
+            document.getElementById('page2').classList.remove('hidden');
+
+            // Load first question
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const question = questions[currentQuestionIndex];
+            const imagePath = `normal-test-images/${question[0]}.png`;
+
+            document.getElementById('questionImage').src = imagePath;
+            document.getElementById('questionImage').onerror = function() {
+                // Try jpg if png doesn't exist
+                this.src = `normal-test-images/${question[0]}.jpg`;
+            };
+            document.getElementById('currentQuestion').textContent = currentQuestionIndex + 1;
+
+            // Create option buttons
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+
+            const options = [question[1], question[2], question[3]];
+
+            // Shuffle options for randomness
+            const shuffledOptions = [...options].sort(() => Math.random() - 0.5);
+
+            shuffledOptions.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = option;
+                btn.onclick = () => selectOption(btn, option);
+                optionsContainer.appendChild(btn);
+            });
+
+            selectedAnswer = null;
+            document.getElementById('nextBtn').disabled = true;
+
+            // Update button text for last question
+            if (currentQuestionIndex === questions.length - 1) {
+                document.getElementById('nextBtn').textContent = 'ดูผลลัพธ์';
+            }
+        }
+
+        function selectOption(button, answer) {
+            // Remove selection from all buttons
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+
+            // Select this button
+            button.classList.add('selected');
+            selectedAnswer = answer;
+            document.getElementById('nextBtn').disabled = false;
+        }
+
+        function nextQuestion() {
+            if (!selectedAnswer) return;
+
+            // Check if answer is correct
+            const correctAnswer = questions[currentQuestionIndex][4];
+            if (selectedAnswer === correctAnswer) {
+                score++;
+            }
+
+            currentQuestionIndex++;
+
+            if (currentQuestionIndex < questions.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('page2').classList.add('hidden');
+            document.getElementById('page3').classList.remove('hidden');
+
+            const scoreElement = document.getElementById('finalScore');
+            scoreElement.textContent = `${score}/20`;
+
+            const resultMessage = document.getElementById('resultMessage');
+
+            if (score === 20) {
+                scoreElement.classList.remove('warning');
+                resultMessage.innerHTML = '<div class="success-message">ยินดีด้วย! คุณมีการมองเห็นสีปกติ</div>';
+            } else {
+                scoreElement.classList.add('warning');
+                resultMessage.innerHTML = '<div class="warning-message">อาจจะมีความเสี่ยงตาบอดสี และอยากให้ช่วยทำแบบทดสอบสำหรับคนตาบอดสีเพิ่มเติม</div>';
+            }
+
+            // Display saved data
+            document.getElementById('savedGender').textContent = userGender;
+            document.getElementById('savedAge').textContent = userAge;
+            document.getElementById('savedScore').textContent = score;
+
+            // ไม่บันทึกอัตโนมัติ รอให้ผู้ใช้กดปุ่มบันทึกเอง
+        }
+
+        async function manualSaveResults() {
+            const saveBtn = document.getElementById('saveBtn');
+            const saveStatus = document.getElementById('saveStatus');
+
+            // Disable button while saving
+            saveBtn.disabled = true;
+            saveBtn.textContent = 'กำลังบันทึก...';
+            saveStatus.style.display = 'block';
+            saveStatus.innerHTML = '<span style="color: #ff9800;">⏳ กำลังบันทึกข้อมูล...</span>';
+
+            const data = {
+                gender: userGender,
+                age: userAge,
+                score: score
+            };
+
+            // Send to Google Sheet
+            if (GOOGLE_SHEET_URL && GOOGLE_SHEET_URL !== 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE') {
+                try {
+                    await fetch(GOOGLE_SHEET_URL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(data)
+                    });
+                    saveStatus.innerHTML = '<span style="color: #4CAF50;">✅ บันทึกข้อมูลเรียบร้อยแล้ว ขอบคุณครับ!</span>';
+                    saveBtn.textContent = 'บันทึกแล้ว ✓';
+                    saveBtn.style.backgroundColor = '#4CAF50';
+                } catch (error) {
+                    saveStatus.innerHTML = '<span style="color: #f44336;">❌ เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง</span>';
+                    saveBtn.disabled = false;
+                    saveBtn.textContent = 'บันทึกผลการทดสอบ';
+                }
+            } else {
+                saveStatus.innerHTML = '<span style="color: #f44336;">❌ ยังไม่ได้ตั้งค่า Google Sheet URL</span>';
+                saveBtn.disabled = false;
+                saveBtn.textContent = 'บันทึกผลการทดสอบ';
+            }
+        }
+
+        function restartTest() {
+            currentQuestionIndex = 0;
+            score = 0;
+            selectedAnswer = null;
+
+            document.getElementById('page3').classList.add('hidden');
+            document.getElementById('page1').classList.remove('hidden');
+            document.getElementById('nextBtn').textContent = 'ถัดไป';
+            document.getElementById('gender').value = '';
+            document.getElementById('age').value = '';
+
+            // Reset save button
+            const saveBtn = document.getElementById('saveBtn');
+            saveBtn.disabled = false;
+            saveBtn.textContent = 'บันทึกผลการทดสอบ';
+            saveBtn.style.backgroundColor = '#2196F3';
+            document.getElementById('saveStatus').style.display = 'none';
+        }
+
+        // Function to export all results (for research data collection)
+        function exportAllResults() {
+            const allData = localStorage.getItem('colorblindnessResults') || '';
+            if (allData) {
+                const blob = new Blob([allData], { type: 'text/plain' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'colorblindness-testing-result.txt';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            } else {
+                alert('ยังไม่มีข้อมูลผลการทดสอบ');
+            }
+        }
+    </script>
+</body>
+</html>
